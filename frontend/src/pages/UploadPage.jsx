@@ -1,13 +1,20 @@
 import { useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useApp } from "@/context/AppContext";
 import Navbar from "@/components/Navbar";
 
 export default function UploadPage() {
-  const { resume, setResume } = useApp();
+  const { user, resume, setResume } = useApp();
   const navigate = useNavigate();
+  const location = useLocation();
   const inputRef = useRef(null);
   const [dragOver, setDragOver] = useState(false);
+
+  const requireAuth = () => {
+    if (user) return true;
+    navigate("/auth", { state: { from: location.pathname } });
+    return false;
+  };
 
   const handleFile = (file) => {
     if (!file) return;
@@ -22,6 +29,7 @@ export default function UploadPage() {
   const onDrop = (e) => {
     e.preventDefault();
     setDragOver(false);
+    if (!requireAuth()) return;
     const file = e.dataTransfer?.files?.[0];
     handleFile(file);
   };
@@ -29,6 +37,11 @@ export default function UploadPage() {
   const onSelect = (e) => {
     const file = e.target.files?.[0];
     handleFile(file);
+  };
+
+  const onDropzoneClick = () => {
+    if (!requireAuth()) return;
+    inputRef.current?.click();
   };
 
   const formatSize = (bytes) => {
@@ -69,7 +82,7 @@ export default function UploadPage() {
             }}
             onDragLeave={() => setDragOver(false)}
             onDrop={onDrop}
-            onClick={() => inputRef.current?.click()}
+            onClick={onDropzoneClick}
             className={`mt-12 cursor-pointer relative bg-white border-[3px] border-dashed border-black p-10 sm:p-16 transition-all ${
               dragOver
                 ? "shadow-bauhaus-xl -translate-x-1 -translate-y-1 bg-bauhaus-yellow/30"

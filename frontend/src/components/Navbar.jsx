@@ -8,7 +8,7 @@ export default function Navbar() {
 
   const handleLogout = () => {
     logout();
-    navigate("/auth");
+    navigate("/");
   };
 
   const initial = user?.email?.[0]?.toUpperCase() || "U";
@@ -35,7 +35,7 @@ export default function Navbar() {
     >
       <div className="max-w-[1400px] mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
         <Link
-          to={user ? "/dashboard" : "/auth"}
+          to="/"
           data-testid="logo-link"
           className="flex items-center gap-3 group"
         >
@@ -49,15 +49,13 @@ export default function Navbar() {
         </Link>
 
         <nav className="flex items-center gap-2">
+          <NavLink to="/dashboard" testid="nav-dashboard">
+            Dashboard
+          </NavLink>
           {user && (
-            <>
-              <NavLink to="/dashboard" testid="nav-dashboard">
-                Dashboard
-              </NavLink>
-              <NavLink to="/my-resumes" testid="nav-my-resumes">
-                My Resumes
-              </NavLink>
-            </>
+            <NavLink to="/my-resumes" testid="nav-my-resumes">
+              My Resumes
+            </NavLink>
           )}
         </nav>
 

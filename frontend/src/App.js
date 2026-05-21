@@ -14,35 +14,14 @@ const RequireAuth = ({ children }) => {
   return children;
 };
 
-const RequireResume = ({ children }) => {
-  const { user, resume } = useApp();
-  if (!user) return <Navigate to="/auth" replace />;
-  if (!resume) return <Navigate to="/upload" replace />;
-  return children;
-};
-
 function Shell() {
   return (
     <div className="App min-h-screen bg-bauhaus-paper text-bauhaus-black bh-grain">
       <Routes>
-        <Route path="/" element={<Navigate to="/auth" replace />} />
+        <Route path="/" element={<UploadPage />} />
         <Route path="/auth" element={<AuthPage />} />
-        <Route
-          path="/upload"
-          element={
-            <RequireAuth>
-              <UploadPage />
-            </RequireAuth>
-          }
-        />
-        <Route
-          path="/dashboard"
-          element={
-            <RequireResume>
-              <DashboardPage />
-            </RequireResume>
-          }
-        />
+        <Route path="/upload" element={<UploadPage />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
         <Route
           path="/my-resumes"
           element={
@@ -51,7 +30,7 @@ function Shell() {
             </RequireAuth>
           }
         />
-        <Route path="*" element={<Navigate to="/auth" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <TickerBar />
       <PaywallModal />

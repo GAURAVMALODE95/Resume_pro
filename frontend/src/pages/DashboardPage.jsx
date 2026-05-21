@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import LoadingSteps from "@/components/LoadingSteps";
 import SuccessState from "@/components/SuccessState";
@@ -32,6 +33,7 @@ export default function DashboardPage() {
 
   const handleGenerate = () => {
     if (!jd.trim() || jd.trim().length < 20) return;
+    if (!resume) return;
 
     if (freeUsed) {
       setPaywallOpen(true);
@@ -83,18 +85,32 @@ export default function DashboardPage() {
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold uppercase leading-[0.95] tracking-tight max-w-2xl">
               Tailor your resume <span className="bg-bauhaus-yellow px-2 border-[3px] border-black">to any job.</span>
             </h1>
-            <div
-              data-testid="resume-pill"
-              className="bg-white border-[3px] border-black shadow-bauhaus px-4 py-2 flex items-center gap-3 max-w-full"
-            >
-              <span className="w-3 h-3 bg-bauhaus-blue border-2 border-black shrink-0" />
-              <div className="min-w-0">
-                <p className="bh-eyebrow text-bauhaus-ink/60">Master resume</p>
-                <p className="font-semibold truncate max-w-[220px]">
-                  {resume?.name}
-                </p>
+            {resume ? (
+              <div
+                data-testid="resume-pill"
+                className="bg-white border-[3px] border-black shadow-bauhaus px-4 py-2 flex items-center gap-3 max-w-full"
+              >
+                <span className="w-3 h-3 bg-bauhaus-blue border-2 border-black shrink-0" />
+                <div className="min-w-0">
+                  <p className="bh-eyebrow text-bauhaus-ink/60">Master resume</p>
+                  <p className="font-semibold truncate max-w-[220px]">
+                    {resume.name}
+                  </p>
+                </div>
               </div>
-            </div>
+            ) : (
+              <Link
+                to="/upload"
+                data-testid="resume-pill"
+                className="bg-bauhaus-yellow border-[3px] border-black shadow-bauhaus px-4 py-2 flex items-center gap-3 max-w-full hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
+              >
+                <span className="w-3 h-3 bg-bauhaus-red border-2 border-black shrink-0" />
+                <div className="min-w-0">
+                  <p className="bh-eyebrow text-bauhaus-ink/60">Master resume</p>
+                  <p className="font-semibold uppercase">Upload file →</p>
+                </div>
+              </Link>
+            )}
           </div>
         </div>
 
@@ -168,10 +184,12 @@ export default function DashboardPage() {
 
                 <button
                   data-testid="generate-btn"
-                  disabled={!jd.trim() || jd.trim().length < 20}
+                  disabled={
+                    !resume || !jd.trim() || jd.trim().length < 20
+                  }
                   onClick={handleGenerate}
                   className={`mt-8 w-full h-20 text-xl font-bold uppercase tracking-wide border-[3px] border-black transition-all ${
-                    jd.trim() && jd.trim().length >= 20
+                    resume && jd.trim() && jd.trim().length >= 20
                       ? "bg-black text-white shadow-bauhaus-xl hover:shadow-none hover:translate-x-1 hover:translate-y-1"
                       : "bg-bauhaus-ink/10 text-bauhaus-ink/40 cursor-not-allowed"
                   }`}
@@ -180,9 +198,11 @@ export default function DashboardPage() {
                 </button>
 
                 <p className="mt-4 bh-eyebrow text-bauhaus-ink/50 text-center">
-                  {freeUsed
-                    ? "◼ FREE CREDIT USED — UPGRADE ON NEXT GEN"
-                    : "1 free optimization included"}
+                  {!resume
+                    ? "◼ UPLOAD A MASTER RESUME TO GENERATE"
+                    : freeUsed
+                      ? "◼ FREE CREDIT USED — UPGRADE ON NEXT GEN"
+                      : "1 free optimization included"}
                 </p>
               </div>
             )}
