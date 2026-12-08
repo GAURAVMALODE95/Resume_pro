@@ -84,7 +84,6 @@ export default function PaywallModal() {
           <button
             data-testid="paywall-cta"
             onClick={() => {
-              alert("Mock: redirecting to checkout…");
               setPaywallOpen(false);
             }}
             className="mt-8 w-full h-16 bg-bauhaus-red text-white text-lg font-bold uppercase tracking-wide border-[3px] border-black shadow-bauhaus-lg hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all"

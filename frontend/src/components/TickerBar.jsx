@@ -2,9 +2,7 @@ export default function TickerBar() {
   const items = [
     "ATS-OPTIMIZED",
     "★",
-    "BAUHAUS BUILT",
-    "■",
-    "REWRITTEN BY AI",
+    "KEYWORD MATCHED",
     "▲",
     "TAILORED PER JOB",
     "●",

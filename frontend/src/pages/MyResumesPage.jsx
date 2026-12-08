@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import { useApp } from "@/context/AppContext";
+import { downloadBlob } from "@/api/resumeApi";
 
 export default function MyResumesPage() {
   const { resumeHistory } = useApp();
@@ -11,7 +12,10 @@ export default function MyResumesPage() {
       <main className="max-w-[1100px] mx-auto px-6 lg:px-10 py-12 lg:py-16 pb-28">
         <p className="bh-eyebrow">── HISTORY</p>
         <h1 className="text-4xl sm:text-5xl font-bold uppercase mt-2 leading-tight">
-          My <span className="bg-bauhaus-yellow px-2 border-[3px] border-black">Resumes</span>
+          My{" "}
+          <span className="bg-bauhaus-yellow px-2 border-[3px] border-black">
+            Resumes
+          </span>
         </h1>
 
         {resumeHistory.length === 0 ? (
@@ -56,9 +60,18 @@ export default function MyResumesPage() {
                 </div>
                 <div className="flex items-center gap-3 shrink-0">
                   <span className="bg-bauhaus-yellow px-3 py-2 border-[3px] border-black font-bold">
-                    ATS {item.atsScore}
+                    {item.changeCount ?? 0} edits
                   </span>
-                  <button className="h-12 px-4 bg-black text-white border-[3px] border-black shadow-bauhaus font-bold uppercase">
+                  <button
+                    type="button"
+                    disabled={!item.pdfBlob}
+                    onClick={() => {
+                      if (item.pdfBlob) {
+                        downloadBlob(item.pdfBlob, item.fileName || "resume.pdf");
+                      }
+                    }}
+                    className="h-12 px-4 bg-black text-white border-[3px] border-black shadow-bauhaus font-bold uppercase disabled:opacity-40"
+                  >
                     ↓ PDF
                   </button>
                 </div>

@@ -7,7 +7,6 @@ export default function SuccessState({ onReset, fileName }) {
     <div data-testid="success-state" className="w-full animate-fade-up">
       <p className="bh-eyebrow mb-6">── COMPLETE / 100%</p>
 
-      {/* yellow checkbox */}
       <div className="relative w-fit animate-pop-in">
         <div className="w-24 h-24 bg-bauhaus-yellow border-[3px] border-black shadow-bauhaus-lg flex items-center justify-center">
           <svg
@@ -22,7 +21,6 @@ export default function SuccessState({ onReset, fileName }) {
             <path d="M4 12l5 5L20 6" />
           </svg>
         </div>
-        {/* red dot accent */}
         <div className="absolute -top-3 -right-3 w-6 h-6 bg-bauhaus-red border-[3px] border-black rounded-full" />
       </div>
 
@@ -33,7 +31,7 @@ export default function SuccessState({ onReset, fileName }) {
       </h2>
 
       <p className="mt-4 text-bauhaus-ink/70 max-w-md">
-        Tailored for the job description. ATS score: <strong>94/100</strong>.
+        Tailored for the job description.
         Filename: <span className="font-mono">{fileName || "resume.pdf"}</span>
       </p>
 
@@ -41,11 +39,8 @@ export default function SuccessState({ onReset, fileName }) {
         <button
           data-testid="download-pdf-btn"
           onClick={() => {
-            // mock download — create a blob
             const blob = new Blob(
-              [
-                "ResumeForge — Mock optimized resume.\n\nThis would be your AI-optimized, ATS-friendly PDF.",
-              ],
+              ["Resume download placeholder."],
               { type: "text/plain" }
             );
             const url = URL.createObjectURL(blob);

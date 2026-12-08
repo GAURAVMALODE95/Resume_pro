@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+*-firebase-adminsdk-*.json
+firebase-json.json
+.env
+.env.*
+!.env.example
+.DS_Store

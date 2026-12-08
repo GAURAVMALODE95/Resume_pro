@@ -1,0 +1,30 @@
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+
+# Python
+backend/.venv/
+backend/**/__pycache__/
+backend/**/*.py[cod]
+backend/.pytest_cache/
+backend/.ruff_cache/
+backend/.mypy_cache/
+backend/*.egg-info/
+backend/*-firebase-adminsdk-*.json
+backend/firebase-json.json
+backend/**/firebase-json.json
+
+# Node
+frontend/node_modules/
+frontend/build/
+frontend/.env.local
+
+# Archive / local tooling (kept on disk, not for GitHub)
+archive/graphify-out/
+archive/cursor-config/
+archive/backend-git-history/
+archive/legacy-vite-frontend/node_modules/
+archive/legacy-vite-frontend/dist/
+archive/legacy-vite-frontend/graphify-out/

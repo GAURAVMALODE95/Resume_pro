@@ -20,8 +20,22 @@ function Shell() {
       <Routes>
         <Route path="/" element={<UploadPage />} />
         <Route path="/auth" element={<AuthPage />} />
-        <Route path="/upload" element={<UploadPage />} />
-        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route
+          path="/upload"
+          element={
+            <RequireAuth>
+              <UploadPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/dashboard"
+          element={
+            <RequireAuth>
+              <DashboardPage />
+            </RequireAuth>
+          }
+        />
         <Route
           path="/my-resumes"
           element={
